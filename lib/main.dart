@@ -6,6 +6,9 @@ import 'Lab4/exercise3_layout_basics.dart';
 import 'Lab4/exercise4_scaffold_theme.dart';
 import 'Lab4/exercise5_common_fixes.dart';
 
+import 'Lab5/home_screen.dart';
+import 'Lab6/responsive_movie_screen.dart';
+import 'Lab7/signup_screen.dart';
 void main() {
   runApp(const Lab4App());
 }
@@ -17,7 +20,7 @@ class Lab4App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Lab 4 Flutter UI Fundamentals',
+      title: 'PRM Labs',
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
@@ -33,16 +36,19 @@ class HomeMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final exercises = [
-      MenuItem('Exercise 1 - Core Widgets', const CoreWidgetsDemo()),
-      MenuItem('Exercise 2 - Input Widgets', const InputControlsDemo()),
-      MenuItem('Exercise 3 - Layout Basics', const LayoutBasicsDemo()),
-      MenuItem('Exercise 4 - Scaffold & Theme', const ScaffoldThemeDemo()),
-      MenuItem('Exercise 5 - Common UI Fixes', const CommonFixesDemo()),
+      MenuItem('Lab 4 - Exercise 1 Core Widgets', const CoreWidgetsDemo()),
+      MenuItem('Lab 4 - Exercise 2 Input Widgets', const InputControlsDemo()),
+      MenuItem('Lab 4 - Exercise 3 Layout Basics', const LayoutBasicsDemo()),
+      MenuItem('Lab 4 - Exercise 4 Scaffold & Theme', const ScaffoldThemeDemo()),
+      MenuItem('Lab 4 - Exercise 5 Common UI Fixes', const CommonFixesDemo()),
+      MenuItem('Lab 5 - Movie Detail App', const MovieHomeScreen()),
+      MenuItem('Lab 6 - Responsive Movie Browser', const ResponsiveMovieScreen(),),
+      MenuItem('Lab 7 - Signup Form Validation', const SignupScreen(),),
     ];
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Lab 4 Exercises'),
+        title: const Text('PRM Labs'),
       ),
       body: ListView.separated(
         itemCount: exercises.length,
