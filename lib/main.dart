@@ -9,6 +9,7 @@ import 'Lab4/exercise5_common_fixes.dart';
 import 'Lab5/home_screen.dart';
 import 'Lab6/responsive_movie_screen.dart';
 import 'Lab7/signup_screen.dart';
+import 'Lab8/screens/api_posts_screen.dart';
 void main() {
   runApp(const Lab4App());
 }
@@ -44,6 +45,7 @@ class HomeMenu extends StatelessWidget {
       MenuItem('Lab 5 - Movie Detail App', const MovieHomeScreen()),
       MenuItem('Lab 6 - Responsive Movie Browser', const ResponsiveMovieScreen(),),
       MenuItem('Lab 7 - Signup Form Validation', const SignupScreen(),),
+      MenuItem('Lab 8 - REST API List Screen', const ApiPostsScreen(),),
     ];
 
     return Scaffold(
