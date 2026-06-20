@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+
+import 'firebase_options.dart';
 
 import 'Lab4/exercise1_core_widgets.dart';
 import 'Lab4/exercise2_input_widgets.dart';
@@ -10,12 +13,24 @@ import 'Lab5/home_screen.dart';
 import 'Lab6/responsive_movie_screen.dart';
 import 'Lab7/signup_screen.dart';
 import 'Lab8/screens/api_posts_screen.dart';
-void main() {
-  runApp(const Lab4App());
+import 'Lab9/product_json_screen.dart';
+import 'Lab10/lab10_home.dart';
+import 'Lab10/notification_service.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  await NotificationService.init();
+
+  runApp(const LabApp());
 }
 
-class Lab4App extends StatelessWidget {
-  const Lab4App({super.key});
+class LabApp extends StatelessWidget {
+  const LabApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -43,9 +58,11 @@ class HomeMenu extends StatelessWidget {
       MenuItem('Lab 4 - Exercise 4 Scaffold & Theme', const ScaffoldThemeDemo()),
       MenuItem('Lab 4 - Exercise 5 Common UI Fixes', const CommonFixesDemo()),
       MenuItem('Lab 5 - Movie Detail App', const MovieHomeScreen()),
-      MenuItem('Lab 6 - Responsive Movie Browser', const ResponsiveMovieScreen(),),
-      MenuItem('Lab 7 - Signup Form Validation', const SignupScreen(),),
-      MenuItem('Lab 8 - REST API List Screen', const ApiPostsScreen(),),
+      MenuItem('Lab 6 - Responsive Movie Browser', const ResponsiveMovieScreen()),
+      MenuItem('Lab 7 - Signup Form Validation', const SignupScreen()),
+      MenuItem('Lab 8 - REST API List Screen', const ApiPostsScreen()),
+      MenuItem('Lab 9 - Local JSON Storage', const ProductJsonScreen()),
+      MenuItem('Lab 10 - Authentication & Notifications', const Lab10Home()),
     ];
 
     return Scaffold(

@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "name": "LEGO Technic Siêu Xe",
+    "category": "LEGO",
+    "price": 1450000
+  },
+  {
+    "id": 2,
+    "name": "LEGO Ninjago Dragon",
+    "category": "Ninjago",
+    "price": 890000
+  }
+]
